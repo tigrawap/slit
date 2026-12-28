@@ -471,6 +471,10 @@ func (v *viewer) resize(width, height int) {
 	v.sizeLock.Lock()
 	v.width, v.height = width, height
 	v.height-- // Saving one Line for infobar
+	if v.height < 1 {
+		// A terminal may report zero rows before its first resize event.
+		v.height = 1
+	}
 	v.sizeLock.Unlock()
 	v.info.resize(v.width, v.height)
 	v.buffer.window = v.height
